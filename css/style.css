@@ -1,0 +1,731 @@
+/* ========================================
+   RESET & VARIABLES
+   ======================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    /* Couleurs */
+    --primary-color: #ff1744;
+    --secondary-color: #ff4081;
+    --accent-color: #f50057;
+    --dark-bg: #0a0a0a;
+    --light-text: #ffffff;
+    --gradient-1: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    --gradient-2: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+
+    /* Espacements */
+    --spacing-xs: 0.5rem;
+    --spacing-sm: 1rem;
+    --spacing-md: 2rem;
+    --spacing-lg: 3rem;
+    --spacing-xl: 5rem;
+
+    /* Typographie */
+    --font-primary: 'Arial', sans-serif;
+    --font-size-base: 16px;
+    --font-size-h1: 3rem;
+    --font-size-h2: 2rem;
+}
+
+/* Responsive typography */
+@media (max-width: 768px) {
+    :root {
+        --font-size-h1: 2rem;
+        --font-size-h2: 1.5rem;
+        --spacing-lg: 2rem;
+        --spacing-xl: 3rem;
+    }
+}
+
+body {
+    font-family: var(--font-primary);
+    font-size: var(--font-size-base);
+    background: var(--dark-bg);
+    color: var(--light-text);
+    overflow-x: hidden;
+    line-height: 1.6;
+}
+
+/* ========================================
+   CANVAS PARTICLES (Fond)
+   ======================================== */
+#particles-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    background: radial-gradient(ellipse at bottom, #1b2735 0%, #090a0f 100%);
+}
+
+/* ========================================
+   CONTRÔLE AUDIO
+   ======================================== */
+.audio-control {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1000;
+}
+
+#audio-toggle {
+    background: rgba(255, 255, 255, 0.1);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    font-size: 1.5rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+}
+
+#audio-toggle:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: scale(1.1);
+}
+
+@media (max-width: 768px) {
+    .audio-control {
+        top: 10px;
+        right: 10px;
+    }
+
+    #audio-toggle {
+        width: 40px;
+        height: 40px;
+        font-size: 1.2rem;
+    }
+}
+
+/* ========================================
+   PROGRESS BAR
+   ======================================== */
+.progress-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.1);
+    z-index: 999;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--gradient-2);
+    transition: width 0.5s ease;
+}
+
+/* ========================================
+   SECTIONS (Écrans)
+   ======================================== */
+.screen {
+    min-height: 100vh;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: var(--spacing-md);
+    position: relative;
+}
+
+.screen.active {
+    display: flex;
+}
+
+.container {
+    max-width: 1200px;
+    width: 100%;
+    margin: 0 auto;
+    text-align: center;
+    z-index: 1;
+}
+
+@media (max-width: 768px) {
+    .screen {
+        padding: var(--spacing-sm);
+    }
+}
+
+/* ========================================
+   ÉTAPE 1 : WELCOME SCREEN
+   ======================================== */
+#welcome-screen h1 {
+    font-size: var(--font-size-h1);
+    margin-bottom: var(--spacing-md);
+    position: relative;
+    display: inline-block;
+}
+
+/* Effet Glitch sur le titre */
+.glitch {
+    position: relative;
+    color: var(--light-text);
+    animation: glitch-skew 1s infinite;
+}
+
+.glitch::before,
+.glitch::after {
+    content: attr(data-text);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.glitch::before {
+    left: 2px;
+    text-shadow: -2px 0 #ff00c1;
+    clip: rect(44px, 450px, 56px, 0);
+    animation: glitch-anim 5s infinite linear alternate-reverse;
+}
+
+.glitch::after {
+    left: -2px;
+    text-shadow: -2px 0 #00fff9, 2px 2px #ff00c1;
+    animation: glitch-anim2 1s infinite linear alternate-reverse;
+}
+
+@keyframes glitch-anim {
+    0% {
+        clip: rect(31px, 9999px, 94px, 0);
+    }
+
+    20% {
+        clip: rect(70px, 9999px, 71px, 0);
+    }
+
+    40% {
+        clip: rect(65px, 9999px, 61px, 0);
+    }
+
+    60% {
+        clip: rect(87px, 9999px, 40px, 0);
+    }
+
+    80% {
+        clip: rect(28px, 9999px, 23px, 0);
+    }
+
+    100% {
+        clip: rect(55px, 9999px, 86px, 0);
+    }
+}
+
+@keyframes glitch-anim2 {
+    0% {
+        clip: rect(65px, 9999px, 119px, 0);
+    }
+
+    20% {
+        clip: rect(36px, 9999px, 39px, 0);
+    }
+
+    40% {
+        clip: rect(121px, 9999px, 74px, 0);
+    }
+
+    60% {
+        clip: rect(78px, 9999px, 48px, 0);
+    }
+
+    80% {
+        clip: rect(93px, 9999px, 27px, 0);
+    }
+
+    100% {
+        clip: rect(23px, 9999px, 85px, 0);
+    }
+}
+
+@keyframes glitch-skew {
+    0% {
+        transform: skew(0deg);
+    }
+
+    10% {
+        transform: skew(-2deg);
+    }
+
+    20% {
+        transform: skew(2deg);
+    }
+
+    30% {
+        transform: skew(0deg);
+    }
+
+    100% {
+        transform: skew(0deg);
+    }
+}
+
+.subtitle {
+    font-size: 1.2rem;
+    margin-bottom: var(--spacing-lg);
+    opacity: 0.9;
+}
+
+@media (max-width: 768px) {
+    .subtitle {
+        font-size: 1rem;
+    }
+}
+
+/* Boutons */
+.btn-primary,
+.btn-secondary {
+    position: relative;
+    padding: 1rem 2.5rem;
+    font-size: 1.1rem;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    background: var(--gradient-2);
+    color: white;
+    font-weight: bold;
+    box-shadow: 0 10px 40px rgba(245, 87, 108, 0.4);
+}
+
+.btn-primary:hover,
+.btn-secondary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 50px rgba(245, 87, 108, 0.6);
+}
+
+.btn-primary span {
+    position: relative;
+    z-index: 2;
+}
+
+.btn-glow {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.5);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+.btn-primary:hover .btn-glow {
+    width: 300px;
+    height: 300px;
+}
+
+@media (max-width: 768px) {
+
+    .btn-primary,
+    .btn-secondary {
+        padding: 0.8rem 2rem;
+        font-size: 1rem;
+    }
+}
+
+/* Coeurs flottants */
+.floating-hearts {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+/* ========================================
+   ÉTAPE 2 : GAME SCREEN
+   ======================================== */
+.game-header {
+    margin-bottom: var(--spacing-md);
+}
+
+.game-header h2 {
+    font-size: var(--font-size-h2);
+    margin-bottom: var(--spacing-sm);
+}
+
+.game-stats {
+    display: flex;
+    justify-content: center;
+    gap: var(--spacing-md);
+    font-size: 1.2rem;
+}
+
+.game-stats strong {
+    color: var(--secondary-color);
+}
+
+.game-area {
+    position: relative;
+    width: 100%;
+    max-width: 600px;
+    height: 400px;
+    margin: 0 auto var(--spacing-md);
+    background: rgba(255, 255, 255, 0.05);
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+@media (max-width: 768px) {
+    .game-area {
+        height: 300px;
+        max-width: 100%;
+    }
+
+    .game-stats {
+        flex-direction: column;
+        gap: var(--spacing-xs);
+        font-size: 1rem;
+    }
+}
+
+.heart-target {
+    position: absolute;
+    font-size: 2rem;
+    cursor: pointer;
+    transition: transform 0.1s;
+    animation: float 3s ease-in-out infinite;
+}
+
+.heart-target:hover {
+    transform: scale(1.2);
+}
+
+.heart-target.broken {
+    filter: grayscale(100%);
+}
+
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0px);
+    }
+
+    50% {
+        transform: translateY(-20px);
+    }
+}
+
+.game-instructions {
+    font-size: 0.9rem;
+    opacity: 0.8;
+}
+
+.game-instructions .small {
+    font-size: 0.8rem;
+    margin-top: var(--spacing-xs);
+}
+
+/* ========================================
+   ÉTAPE 3 : 3D HEART SCREEN
+   ======================================== */
+#three-container {
+    width: 100%;
+    max-width: 600px;
+    height: 400px;
+    margin: var(--spacing-md) auto;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+/* Modification pour permettre le scroll */
+#heart-3d-screen {
+    min-height: 150vh;
+    align-items: flex-start;
+    padding-top: 10vh;
+}
+
+@media (max-width: 768px) {
+    #three-container {
+        height: 300px;
+    }
+}
+
+.scroll-hint {
+    font-size: 1.2rem;
+    animation: bounce 2s infinite;
+    margin-top: var(--spacing-md);
+}
+
+@keyframes bounce {
+
+    0%,
+    20%,
+    50%,
+    80%,
+    100% {
+        transform: translateY(0);
+    }
+
+    40% {
+        transform: translateY(-10px);
+    }
+
+    60% {
+        transform: translateY(-5px);
+    }
+}
+
+.fade-in {
+    animation: fadeIn 1s ease-in;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ========================================
+   ÉTAPE 4 : MESSAGE FINAL
+   ======================================== */
+.parallax-container {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    overflow: hidden;
+}
+
+.parallax-layer {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+}
+
+.layer-1 {
+    background: radial-gradient(circle at 20% 50%, rgba(255, 23, 68, 0.3) 0%, transparent 50%);
+    animation: parallax1 20s infinite alternate;
+}
+
+.layer-2 {
+    background: radial-gradient(circle at 80% 80%, rgba(245, 0, 87, 0.2) 0%, transparent 50%);
+    animation: parallax2 15s infinite alternate;
+}
+
+.layer-3 {
+    background: radial-gradient(circle at 50% 20%, rgba(255, 64, 129, 0.1) 0%, transparent 50%);
+    animation: parallax3 25s infinite alternate;
+}
+
+@keyframes parallax1 {
+    to {
+        transform: translate(30px, 30px);
+    }
+}
+
+@keyframes parallax2 {
+    to {
+        transform: translate(-20px, 40px);
+    }
+}
+
+@keyframes parallax3 {
+    to {
+        transform: translate(15px, -25px);
+    }
+}
+
+.message-container {
+    position: relative;
+    z-index: 2;
+}
+
+.typewriter {
+    font-size: 1.5rem;
+    margin-bottom: var(--spacing-md);
+    overflow: hidden;
+    border-right: 0.15em solid var(--secondary-color);
+    white-space: nowrap;
+    letter-spacing: 0.1em;
+    animation: typing 3.5s steps(40, end), blink-caret 0.75s step-end infinite;
+}
+
+@keyframes typing {
+    from {
+        width: 0;
+    }
+
+    to {
+        width: 100%;
+    }
+}
+
+@keyframes blink-caret {
+
+    from,
+    to {
+        border-color: transparent;
+    }
+
+    50% {
+        border-color: var(--secondary-color);
+    }
+}
+
+@media (max-width: 768px) {
+    .typewriter {
+        font-size: 1.5rem;
+        white-space: normal;
+        border: none;
+        animation: fadeIn 2s ease-in;
+    }
+}
+
+.love-text {
+    font-size: 1.3rem;
+    line-height: 1.8;
+    margin-bottom: var(--spacing-lg);
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+@media (max-width: 768px) {
+    .love-text {
+        font-size: 1rem;
+    }
+}
+
+.big-heart {
+    width: 150px;
+    height: 150px;
+    margin: var(--spacing-md) auto;
+    animation: heartbeat 1.5s ease-in-out infinite;
+    filter: drop-shadow(0 0 20px rgba(255, 23, 68, 0.8));
+}
+
+@keyframes heartbeat {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    25% {
+        transform: scale(1.1);
+    }
+
+    50% {
+        transform: scale(1);
+    }
+
+    75% {
+        transform: scale(1.05);
+    }
+}
+
+@media (max-width: 768px) {
+    .big-heart {
+        width: 100px;
+        height: 100px;
+    }
+}
+
+#confetti-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 999;
+}
+
+/* ========================================
+   ANIMATIONS GLOBALES
+   ======================================== */
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(50px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.slide-in {
+    animation: slideInUp 0.6s ease-out;
+}
+
+/* ========================================
+   TOUCH OPTIMIZATIONS (Mobile)
+   ======================================== */
+@media (hover: none) and (pointer: coarse) {
+
+    /* Désactiver les effets hover complexes sur mobile */
+    .btn-primary:hover,
+    .btn-secondary:hover {
+        transform: none;
+    }
+
+    /* Augmenter les zones de touch */
+    button,
+    .heart-target {
+        min-width: 44px;
+        min-height: 44px;
+    }
+}
+
+/* ========================================
+   SIGNATURE
+   ======================================== */
+.signature {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    font-family: 'Brush Script MT', 'Segoe Script', cursive;
+    font-size: 1.5rem;
+    color: var(--light-text);
+    text-shadow: 0 0 10px var(--secondary-color), 0 0 20px var(--secondary-color);
+    z-index: 1000;
+    opacity: 0.8;
+    pointer-events: none;
+    animation: signaturePulse 3s infinite alternate;
+}
+
+@keyframes signaturePulse {
+    from {
+        text-shadow: 0 0 10px var(--secondary-color), 0 0 20px var(--secondary-color);
+        opacity: 0.8;
+    }
+
+    to {
+        text-shadow: 0 0 20px var(--secondary-color), 0 0 30px var(--primary-color);
+        opacity: 1;
+    }
+}
+
+@media (max-width: 768px) {
+    .signature {
+        font-size: 1.2rem;
+        bottom: 10px;
+        right: 10px;
+    }
+}

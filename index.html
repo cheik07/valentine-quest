@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💝 Valentine's Quest</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <!-- Conteneur pour les particules de fond -->
+    <canvas id="particles-canvas"></canvas>
+
+    <!-- Contrôle audio -->
+    <div class="audio-control" id="audio-control">
+        <button id="audio-toggle">🔇</button>
+    </div>
+    <audio id="background-music" loop>
+        <source src="assets/audio/WhatsApp Audio 2026-02-13 at 22.13.40.mpeg" type="audio/mpeg">
+    </audio>
+
+    <!-- ÉTAPE 1 : Page d'accueil -->
+    <section id="welcome-screen" class="screen active">
+        <div class="container">
+            <h1 class="glitch" data-text="Valentine's Quest">Valentine's Quest</h1>
+            <p class="subtitle">Un voyage interactif pour découvrir ton message... 💕</p>
+            <button class="btn-primary" id="start-btn">
+                <span>Commencer l'aventure</span>
+                <div class="btn-glow"></div>
+            </button>
+        </div>
+        <div class="floating-hearts"></div>
+    </section>
+
+    <!-- ÉTAPE 2 : Mini-jeu - Attrape les coeurs -->
+    <section id="game-screen" class="screen">
+        <div class="container">
+            <div class="game-header">
+                <h2>Attrape les cœurs ! 💖</h2>
+                <div class="game-stats">
+                    <span>Score: <strong id="score">0</strong></span>
+                    <span>Temps: <strong id="timer">30</strong>s</span>
+                </div>
+            </div>
+            <div id="game-area" class="game-area">
+                <!-- Les coeurs apparaîtront ici dynamiquement -->
+            </div>
+            <div class="game-instructions">
+                <p>Clique sur les cœurs rouges ! Évite les cœurs brisés 💔</p>
+                <p class="small">Objectif: 15 points pour continuer</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ÉTAPE 3 : Scène 3D avec Three.js -->
+    <section id="heart-3d-screen" class="screen">
+        <div class="container">
+            <h2 class="fade-in">Presque là... 💫</h2>
+            <div id="three-container"></div>
+            <p class="scroll-hint">↓ Scroll pour révéler le message ↓</p>
+        </div>
+    </section>
+
+    <!-- ÉTAPE 4 : Message final avec parallax -->
+    <section id="message-screen" class="screen">
+        <div class="parallax-container">
+            <div class="parallax-layer layer-1"></div>
+            <div class="parallax-layer layer-2"></div>
+            <div class="parallax-layer layer-3"></div>
+        </div>
+        <div class="container message-container">
+            <h2 class="typewriter" id="final-message"></h2>
+            <div class="message-content">
+                <p class="love-text" id="love-text"></p>
+                <div class="heart-animation">
+                    <svg viewBox="0 0 100 100" class="big-heart">
+                        <path
+                            d="M50,90 C20,70 10,50 10,35 C10,20 20,10 30,10 C40,10 45,15 50,25 C55,15 60,10 70,10 C80,10 90,20 90,35 C90,50 80,70 50,90 Z"
+                            fill="#ff1744" />
+                    </svg>
+                </div>
+                <button class="btn-secondary" id="share-btn">Partager 💌</button>
+            </div>
+        </div>
+        <canvas id="confetti-canvas"></canvas>
+    </section>
+
+    <!-- Progress bar -->
+    <div class="progress-bar">
+        <div class="progress-fill" id="progress-fill"></div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="js/particles.js"></script>
+    <script src="js/game.js"></script>
+    <script src="js/main.js"></script>
+    <div class="signature">By Cheik 💫</div>
+</body>
+
+</html>
